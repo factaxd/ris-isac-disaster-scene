@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Afet mahallesi canlı</title>
+<meta name="description" content="Depremde telefonu çekmeyen 40 kişi yeniden nasıl bağlanır? Kurgusal bir Türk mahallesinde geçen 3B hikâye ve beş etkileşimli deney: akıllı ayna (RIS) taşıyan minibüs, park yeri, sinyal gücü, dalga uyumu, konum hatası (ISAC). Deprem anı, hava ve gün saati, simülasyon, diorama, haberleşme, afet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body class="hikaye">
+<canvas id="tuval" tabindex="0" aria-label="Döndürülebilen 3B mahalle"></canvas>
+<div id="etiket" aria-hidden="true"></div>
+
+<header id="ust">
+ <div id="kip" role="group" aria-label="Bölüm"><button data-kip="hikaye">Hikâye</button><button data-kip="dene">Kendin dene</button></div>
+ <nav id="arac" aria-label="Araçlar"><button id="b-panel" aria-expanded="false">Nasıl hesaplandı?</button><button id="b-tam" aria-label="Tam ekran" title="Tam ekran (F)"></button></nav>
+</header>
+
+<section id="film" aria-label="Hikâye">
+ <div id="soz" aria-live="polite"><p id="cumle"></p><p id="not"></p><div id="son"><button class="ana" data-kip="dene">Denemeye başla</button><button class="ikinci" id="bastan">Baştan izle</button></div></div>
+ <div id="oynatici"><button id="oynat" aria-label="Durdur"></button><div id="bolumler"></div></div>
+</section>
+
+<section id="deney" class="kart" aria-label="Deneyler">
+ <div class="ic"><h1 id="soru"></h1><p id="ipucu"></p><div id="kontrol"></div></div>
+ <div id="sonuc" aria-live="polite"><p id="sayi"></p><div id="kisiler" aria-hidden="true"></div>
+  <div id="hiz"><span>Bağlantı hızı</span><b id="yuzde"></b><i><s id="hizb"></s></i></div><p id="neden"></p></div>
+</section>
+<nav id="sec" aria-label="Deney seç"></nav>
+<div id="hava" role="group" aria-label="Hava ve gün saati"></div>
+
+<aside id="panel" class="kart" aria-label="Hesap paneli" inert>
+ <div class="tutamak" aria-hidden="true"></div>
+ <div class="pbas"><div id="sekme" role="tablist"></div><button id="kapat" aria-label="Paneli kapat"></button></div>
+ <div class="kay">
+  <div id="s-ayar" role="tabpanel"></div>
+  <div id="s-harita" role="tabpanel" hidden><canvas id="harita" tabindex="0" aria-label="Kuşbakışı harita. Ok tuşlarıyla minibüs taşınır."></canvas><div class="skala"><i></i><span>0</span><span>13 bit/s/Hz</span></div><p>Renk, RIS'ten yere ulaşan gücün verdiği hız. Minibüsü sürükle ya da ok tuşlarıyla taşı.</p></div>
+  <div id="s-grafik" role="tabpanel" hidden>
+   <h2>64 elemanın fazı ve toplamı</h2><div class="cift"><canvas id="desen" aria-label="8 çarpı 8 RIS elemanının fazları"></canvas><canvas id="ok" aria-label="Bir kullanıcıya ulaşan 64 dalganın vektör toplamı"></canvas></div><p id="oknot"></p>
+   <h2>Verici gücüne göre toplam hız</h2><svg id="g1" role="img" aria-label="Verici gücüne göre toplam hız eğrileri"></svg>
+   <h2>Algılama hatasına göre, 30 dBm</h2><svg id="g2" role="img" aria-label="Algılama hatasına göre toplam hız eğrileri"></svg>
+   <details><summary>Sayıları göster</summary><div id="tablo"></div></details></div>
+  <div id="s-yontem" role="tabpanel" hidden>
+   <h2>Neyi nasıl hesapladık</h2><ul>
+    <li>Mahalle kurgusal. Baz istasyonu (0, 0, 10) m, 40 kullanıcı ve minibüsün aday konumları bildiriden. Engel binası ile ISAC'ın yeri bizim seçimimiz.</li>
+    <li>Hikâyedeki deprem canlandırması temsili. Hızlar, bildirinin denklemlerini kullanan kendi simülasyonumuzdan. Panel dik duruyor. Toplam, 40 kullanıcının girişimsiz toplamı.</li>
+    <li>“Bağlı” saymak için kişi başına en az 2 bit/s/Hz istedik. Bu eşiği biz seçtik.</li>
+    <li>Bina ve enkazın sinyali kesmesi bizim eklememiz. Arkada kalan kullanıcının hızı 0 sayılıyor. Gerçekte kırınımla zayıf bir sinyal ulaşabilir.</li>
+    <li>Dalgalar ve renkli büyük panel temsili ölçekte. Gerçek dalga boyu 5,1 cm, gerçek panel yaklaşık 20 cm.</li>
+    <li>Güç haritası yalnız doğrudan gelen bileşeni çizer.</li>
+    <li>Algılama hatası, küme merkezinin baz istasyonuna uzaklığının yüzdesidir.</li>
+    <li>Hava ve gün saati yalnız görüntüyü değiştirir.</li>
+    <li>“Uyumlu” ayar, her kişi için bütün dalgaları aynı anda hizalayan üst sınırdır. Bildirideki 17 numaralı denklem ve rastgele ayar “Ayarlar” sekmesinde.</li></ul>
+   <h2>Klavye</h2><dl id="kisayol"></dl></div>
+ </div>
+</aside>
+<div id="bildir" role="status"></div>
+<div id="yukle"><img src="v/acilis.jpg" alt=""><div><p id="ydurum">Mahalle kuruluyor</p><i><b id="ybar"></b></i></div></div>
+<script src="three.min.js"></script><script src="app.js"></script></body></html>
